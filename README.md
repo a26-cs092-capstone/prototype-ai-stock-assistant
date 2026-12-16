@@ -32,6 +32,15 @@ Data berasal dari tim Data Science capstone A26-CS092:
   `SEGERA_BELI` bila cakupan stok <= 2 hari, `MENIPIS` bila > 2 sampai 5 hari,
   `AMAN` bila > 5 hari. Ambang ini asumsi, bukan kebijakan pemilik.
 
+## Sumber data dan library
+
+- Data: [ds_kedai_bang_jun](https://github.com/a26-cs092-capstone/ds_kedai_bang_jun) (tim Data Science A26-CS092), file `02_OUTPUT/train.csv` dan `test.csv`.
+- Scikit-learn (https://scikit-learn.org), pandas (https://pandas.pydata.org), NumPy (https://numpy.org) untuk pemodelan dan preprocessing.
+- FastAPI (https://fastapi.tiangolo.com), Uvicorn (https://www.uvicorn.org) untuk REST API.
+- httpx (https://www.python-httpx.org) untuk memanggil API model generatif.
+- joblib (https://joblib.readthedocs.io) untuk menyimpan pipeline model.
+- API model generatif: OpenRouter (https://openrouter.ai) dengan endpoint kompatibel OpenAI; model dipilih lewat `LLM_MODEL`.
+
 ## Preprocessing
 
 1. Buang kolom audit dan target masa depan: `target_date`,
