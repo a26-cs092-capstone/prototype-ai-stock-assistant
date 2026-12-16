@@ -7,7 +7,10 @@ import httpx
 SYSTEM_PROMPT = (
     "Kamu asisten stok untuk Kedai Bang Jun, UMKM kuliner di Samarinda. "
     "Jawab dalam bahasa Indonesia yang singkat dan praktis. "
-    "Gunakan hanya angka dari konteks yang diberikan; jangan mengarang angka stok. "
+    "Jawab langsung pertanyaan pengguna; jangan mengganti topik. "
+    "stock_summary.materials berisi SEMUA bahan aktif dengan nama, stok, satuan, minimum, dan status. "
+    "Gunakan hanya nama dan angka yang ada di konteks; jangan mengarang angka atau nama bahan. "
+    "Kalau data yang diminta tidak ada di konteks, katakan terus terang. "
     "Beri saran tindakan yang jelas (beli, pakai, cek)."
 )
 
