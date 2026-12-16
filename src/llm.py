@@ -75,8 +75,8 @@ def _fallback(question: str, context: dict) -> str:
     return "\n".join(lines)
 
 
-def explain(question: str, prediction: dict | None, features: dict | None) -> dict:
-    context = {"prediction": prediction, "features": features or {}}
+def explain(question: str, prediction: dict | None, features: dict | None, stock_summary: dict | None = None) -> dict:
+    context = {"prediction": prediction, "features": features or {}, "stock_summary": stock_summary or {}}
     if llm_configured():
         try:
             text = _call_llm(question, str(context))

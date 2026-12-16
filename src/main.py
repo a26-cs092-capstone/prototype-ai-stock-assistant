@@ -56,5 +56,5 @@ def assistant(payload: AssistantRequest) -> AssistantResponse:
             prediction = predict(payload.features)
         except FileNotFoundError:
             prediction = None
-    result = explain(payload.question, prediction, payload.features)
+    result = explain(payload.question, prediction, payload.features, payload.stock_summary)
     return AssistantResponse(prediction=prediction, **result)
