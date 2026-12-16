@@ -83,7 +83,7 @@ Base URL saat dijalankan lokal: `http://localhost:8000`
 | GET | `/health` | status layanan |
 | GET | `/model/info` | metrik model terpilih dan daftar kelas |
 | POST | `/predict` | prediksi status H+1 dari fitur satu bahan |
-| POST | `/assistant` | tanya-jawab stok, memakai prediksi bila fitur dikirim |
+| POST | `/assistant` | tanya-jawab stok, memakai prediksi bila fitur dikirim dan ringkasan persediaan bila `stock_summary` dikirim |
 
 Contoh prediksi:
 
@@ -99,6 +99,18 @@ Contoh asisten:
 curl -X POST http://localhost:8000/assistant \
   -H "Content-Type: application/json" \
   -d '{"question": "Bahan apa yang harus dibeli besok?", "features": {"days_of_stock": 1.02, "closing_stock": 2.5, "category": "Protein", "stock_unit": "kg"}}'
+```
+
+`/assistant` juga menerima `stock_summary` dari frontend, misalnya:
+
+```json
+{
+  "question": "Bagaimana kondisi stok saat ini?",
+  "stock_summary": {
+    "total": 69, "risk": 8, "safe": 5, "watch": 56,
+    "critical": [{ "name": "Ayam fillet", "stock": 2.515, "unit": "kg", "minimum": 10, "status": "Kritis" }]
+  }
+}
 ```
 
 ## Asisten stok
@@ -122,6 +134,18 @@ pip install -r requirements.txt
 python -m src.train_compare      # latih ulang, tulis models/ dan metrics
 uvicorn src.main:app --reload    # http://localhost:8000/docs
 ```
+
+## Deployment
+
+- Layanan live: https://prototype-ai-stock-assistant.vercel.app
+- Di-deploy sebagai container Vercel dari `Dockerfile` di repo ini
+  (`vercel deploy --prod`). Model dilatih saat build, jadi artifact besar tidak
+  perlu masuk repo.
+- Environment produksi: `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` (provider
+  kompatibel OpenAI; contoh yang dipakai: OpenRouter dengan model gratis).
+  Tanpa key, `/assistant` tetap menjawab dengan fallback.
+- Backend fullstack memanggil layanan ini lewat `AI_SERVICE_URL` dan meneruskan
+  `/api/v1/ai/*`.
 
 ## Struktur
 
