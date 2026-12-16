@@ -3,7 +3,7 @@
 Prototype layanan AI untuk memprediksi status stok bahan baku H+1 dan menjelaskan
 kondisi persediaan dalam bahasa manusia.
 
-Repo ini adalah bagian AI/Gen AI dari capstone A26-CS092. Frontend-nya berada di
+Repo ini adalah bagian AI dari capstone A26-CS092. Frontend-nya berada di
 [web-kedai-bang-jun](https://github.com/a26-cs092-capstone/web-kedai-bang-jun) dan
 backend fullstack-nya di
 [prototype_Web-BangJun](https://github.com/a26-cs092-capstone/prototype_Web-BangJun).
@@ -101,7 +101,7 @@ curl -X POST http://localhost:8000/assistant \
   -d '{"question": "Bahan apa yang harus dibeli besok?", "features": {"days_of_stock": 1.02, "closing_stock": 2.5, "category": "Protein", "stock_unit": "kg"}}'
 ```
 
-## Fitur Gen AI
+## Asisten stok
 
 `/assistant` memakai urutan berikut:
 
