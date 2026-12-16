@@ -71,7 +71,7 @@ def _fallback(question: str, context: dict) -> str:
 
     if question:
         lines.append(f"Pertanyaanmu: \u201c{question}\u201d dijawab dari data stok yang tersedia.")
-    lines.append("(Penjelasan ini dibuat oleh fallback berbasis aturan; set LLM_API_KEY untuk jawaban generatif.)")
+    lines.append("Ini jawaban fallback otomatis karena model AI belum dapat dihubungi.")
     return "\n".join(lines)
 
 
